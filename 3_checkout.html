@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — NOVA KICKS</title>
+
+  <!-- ============================================================
+       🟣 KLAVIYO PIXEL — PASTE YOUR KEY HERE (same key as before)
+       ============================================================ -->
+  <script async type="text/javascript"
+    src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=SS2L5h">
+  </script>
+  <!-- ============================================================ -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #060608; --surface: #0f0f14; --border: #1e1e2a;
+      --purple: #7c3aed; --purpleL: #a78bfa; --purpXL: #ddd6fe;
+      --gold: #f59e0b; --goldL: #fde68a;
+      --white: #f4f4f5; --muted: #71717a; --green: #22c55e; --red: #ef4444;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    body { background: var(--bg); color: var(--white); font-family: var(--font-body); min-height: 100vh; }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; height: 64px;
+      background: rgba(6,6,8,.95); border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: 3px; }
+    .nav-logo span { color: var(--gold); }
+    .nav-back { color: var(--muted); text-decoration: none; font-size: .85rem; letter-spacing: 1px; text-transform: uppercase; transition: color .2s; }
+    .nav-back:hover { color: var(--white); }
+
+    /* ─── PROGRESS STEPS ─── */
+    .progress-bar {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; padding: 1.5rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .step {
+      display: flex; align-items: center; gap: .6rem;
+      font-size: .8rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .step.done { color: var(--green); }
+    .step.active { color: var(--gold); }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--surface); border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 700;
+    }
+    .step.done .step-num { background: var(--green); border-color: var(--green); color: #000; }
+    .step.active .step-num { background: var(--gold); border-color: var(--gold); color: #000; }
+    .step-sep { width: 48px; height: 1px; background: var(--border); margin: 0 .5rem; }
+
+    /* ─── LAYOUT ─── */
+    .checkout-layout {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.2fr 1fr;
+      gap: 3rem; padding: 3rem 2.5rem;
+      align-items: start;
+    }
+
+    /* ─── FORM COLUMN ─── */
+    .form-section h2 { font-family: var(--font-display); font-size: 1.8rem; letter-spacing: 1px; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    label {
+      display: block; font-size: .75rem; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--muted); margin-bottom: .4rem;
+    }
+    input, select {
+      width: 100%; padding: .8rem 1rem;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 4px; color: var(--white);
+      font-family: var(--font-body); font-size: .95rem;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    input::placeholder { color: var(--muted); }
+    input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124,58,237,.12); }
+    input#email { border-color: rgba(124,58,237,.5); }
+    input#email:focus { border-color: var(--purple); }
+    select { cursor: pointer; }
+    select option { background: var(--surface); }
+
+    /* ─── KLAVIYO NOTE ON EMAIL ─── */
+    .kl-email-note {
+      margin-top: .4rem; font-size: .78rem; color: var(--purpleL);
+      display: flex; align-items: center; gap: .35rem;
+    }
+
+    /* ─── SECTION DIVIDER ─── */
+    .section-header {
+      font-family: var(--font-display); font-size: 1.4rem;
+      letter-spacing: 1px; margin: 1.75rem 0 1rem;
+      padding-top: 1.5rem; border-top: 1px solid var(--border);
+    }
+
+    /* ─── PAYMENT ─── */
+    .payment-option {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .85rem 1rem;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 4px; margin-bottom: .5rem; cursor: pointer;
+      transition: border-color .2s;
+    }
+    .payment-option.selected { border-color: var(--purple); }
+    .payment-option input[type="radio"] { accent-color: var(--purple); }
+    .payment-label { font-size: .9rem; font-weight: 500; }
+    .payment-badge {
+      margin-left: auto; font-size: .7rem;
+      background: rgba(34,197,94,.12); color: var(--green);
+      padding: 2px 8px; border-radius: 20px; font-weight: 600;
+    }
+
+    /* ─── PLACE ORDER BTN ─── */
+    .btn-order {
+      width: 100%; padding: 1rem;
+      background: var(--gold); color: #000;
+      font-weight: 700; font-size: .95rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      border: none; border-radius: 4px; cursor: pointer;
+      margin-top: 1.5rem;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 24px rgba(245,158,11,.2);
+    }
+    .btn-order:hover { transform: translateY(-1px); box-shadow: 0 0 36px rgba(245,158,11,.4); }
+
+    /* ─── ORDER SUMMARY ─── */
+    .summary-col { position: sticky; top: 2rem; }
+    .summary-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+    }
+    .summary-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 1px;
+    }
+    .summary-item { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); }
+    .item-row { display: flex; gap: 1rem; align-items: center; }
+    .item-emoji {
+      width: 64px; height: 64px; flex-shrink: 0;
+      background: #111118; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .item-name { font-size: .95rem; font-weight: 600; margin-bottom: 3px; }
+    .item-variant { font-size: .8rem; color: var(--muted); }
+    .item-price { margin-left: auto; font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 1px; color: var(--goldL); }
+    .summary-line {
+      display: flex; justify-content: space-between;
+      padding: .6rem 1.5rem; font-size: .9rem; color: var(--muted);
+    }
+    .summary-line.total {
+      font-family: var(--font-display); font-size: 1.4rem;
+      letter-spacing: 1px; color: var(--white);
+      border-top: 1px solid var(--border); padding: 1.25rem 1.5rem;
+    }
+    .summary-line.total .amt { color: var(--goldL); }
+
+    /* ─── KLAVIYO STATUS BOX ─── */
+    .kl-status {
+      background: rgba(124,58,237,.07); border: 1px solid rgba(124,58,237,.25);
+      border-radius: 8px; padding: 1rem 1.25rem; margin-top: 1.25rem;
+    }
+    .kl-status-title { font-size: .75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--purpleL); margin-bottom: .5rem; }
+    .kl-event-row { display: flex; align-items: center; gap: .5rem; padding: 4px 0; font-size: .82rem; color: var(--muted); }
+    .kl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+    .kl-dot.done { background: var(--green); }
+    .kl-dot.waiting { background: var(--gold); animation: blink 1.2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.3;} }
+
+    footer {
+      padding: 2rem 2.5rem; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: .85rem;
+    }
+    .f-logo { font-family: var(--font-display); font-size: 1.1rem; color: var(--white); letter-spacing: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="2_product.html" class="nav-back">← Back</a>
+    <div class="nav-logo">NOVA<span>·</span>KICKS</div>
+    <span style="font-size:.8rem;color:var(--muted);">🔒 Secure Checkout</span>
+  </nav>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar">
+    <div class="step done"><div class="step-num">✓</div> Cart</div>
+    <div class="step-sep"></div>
+    <div class="step active"><div class="step-num">2</div> Checkout</div>
+    <div class="step-sep"></div>
+    <div class="step"><div class="step-num">3</div> Confirm</div>
+  </div>
+
+  <!-- LAYOUT -->
+  <div class="checkout-layout">
+
+    <!-- FORM -->
+    <div class="form-section">
+      <h2>YOUR DETAILS</h2>
+
+      <!-- Contact -->
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email" placeholder="you@email.com" required
+               oninput="handleEmailInput(this.value)" />
+        <div class="kl-email-note">
+          ⚡ This email will be identified in Klaviyo when you proceed
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name *</label>
+          <input type="text" id="firstName" placeholder="Arjun" required />
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name *</label>
+          <input type="text" id="lastName" placeholder="Sharma" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="+91 98765 43210" />
+      </div>
+
+      <!-- Shipping -->
+      <div class="section-header">SHIPPING ADDRESS</div>
+
+      <div class="form-group">
+        <label for="address">Address *</label>
+        <input type="text" id="address" placeholder="42, MG Road, Apartment 5B" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="city">City *</label>
+          <input type="text" id="city" placeholder="Mumbai" required />
+        </div>
+        <div class="form-group">
+          <label for="pincode">PIN Code *</label>
+          <input type="text" id="pincode" placeholder="400001" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>State</label>
+          <select id="state">
+            <option>Maharashtra</option>
+            <option>Delhi</option>
+            <option>Karnataka</option>
+            <option>Tamil Nadu</option>
+            <option>Telangana</option>
+            <option>Gujarat</option>
+            <option>West Bengal</option>
+            <option>Rajasthan</option>
+            <option>Uttar Pradesh</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <select>
+            <option>India</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div class="section-header">PAYMENT METHOD</div>
+
+      <div class="payment-option selected" onclick="selectPayment(this)">
+        <input type="radio" name="pay" checked />
+        <span class="payment-label">💳 UPI / PhonePe / GPay</span>
+        <span class="payment-badge">Recommended</span>
+      </div>
+      <div class="payment-option" onclick="selectPayment(this)">
+        <input type="radio" name="pay" />
+        <span class="payment-label">🏦 Net Banking / Debit Card</span>
+      </div>
+      <div class="payment-option" onclick="selectPayment(this)">
+        <input type="radio" name="pay" />
+        <span class="payment-label">📦 Cash on Delivery</span>
+      </div>
+
+      <button class="btn-order" onclick="placeOrder()">
+        Place Order · ₹5,148
+      </button>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-col">
+      <div class="summary-box">
+        <div class="summary-header">ORDER SUMMARY</div>
+        <div class="summary-item">
+          <div class="item-row">
+            <div class="item-emoji">👟</div>
+            <div>
+              <div class="item-name" id="sum-name">NOVA X-1 SHADOW</div>
+              <div class="item-variant" id="sum-variant">Size 9 · Midnight Purple · Qty 1</div>
+            </div>
+            <div class="item-price" id="sum-price">₹4,999</div>
+          </div>
+        </div>
+        <div class="summary-line"><span>Subtotal</span><span id="sum-sub">₹4,999</span></div>
+        <div class="summary-line"><span>Shipping</span><span style="color:#22c55e">FREE</span></div>
+        <div class="summary-line"><span>GST (3%)</span><span>₹149</span></div>
+        <div class="summary-line total"><span>Total</span><span class="amt">₹5,148</span></div>
+      </div>
+
+      <!-- Klaviyo status -->
+      <div class="kl-status">
+        <div class="kl-status-title">⚡ Klaviyo Event Status</div>
+        <div class="kl-event-row"><div class="kl-dot done" id="d-viewed"></div><span id="s-viewed">Viewed Product ✓</span></div>
+        <div class="kl-event-row"><div class="kl-dot done" id="d-cart"></div><span id="s-cart">Added to Cart ✓</span></div>
+        <div class="kl-event-row"><div class="kl-dot waiting" id="d-identify"></div><span id="s-identify">Identify — waiting for email...</span></div>
+        <div class="kl-event-row"><div class="kl-dot" id="d-checkout"></div><span id="s-checkout">Started Checkout — fires on submit</span></div>
+        <div class="kl-event-row"><div class="kl-dot" id="d-order"></div><span id="s-order">Placed Order — fires on confirm</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-logo">NOVA·KICKS</div>
+    <div>Workshop Demo · Growth Valley × TEC</div>
+    <div>Powered by Klaviyo ⚡</div>
+  </footer>
+
+  <script>
+    // ─── Load cart from previous page ───────────────────────────
+    const cartRaw = localStorage.getItem('nova_cart');
+    const cart = cartRaw ? JSON.parse(cartRaw) : {
+      ProductName: 'NOVA X-1 Shadow', Size: '9',
+      Color: 'Midnight Purple', Quantity: 1, Price: 4999,
+    };
+    document.getElementById('sum-variant').textContent =
+      `Size ${cart.Size} · ${cart.Color} · Qty ${cart.Quantity}`;
+
+    // ─── Email input → identify in Klaviyo ──────────────────────
+    let identifyTimer;
+    function handleEmailInput(email) {
+      clearTimeout(identifyTimer);
+      if (!email.includes('@')) return;
+
+      // Debounce — wait 1.5s after typing stops
+      identifyTimer = setTimeout(() => {
+        const firstName = document.getElementById('firstName').value;
+        const lastName  = document.getElementById('lastName').value;
+        const phone     = document.getElementById('phone').value;
+
+        if (typeof window._learnq !== 'undefined') {
+          window._learnq.push(['identify', {
+            '$email': email,
+            '$first_name': firstName || '',
+            '$last_name':  lastName  || '',
+            '$phone_number': phone   || '',
+            'Workshop': 'Growth Valley TEC Week 3',
+          }]);
+
+          // Update status panel
+          document.getElementById('d-identify').className = 'kl-dot done';
+          document.getElementById('s-identify').innerHTML =
+            '<strong style="color:#22c55e">Identify fired ✓</strong> — Klaviyo now knows who you are';
+
+          // Fire "Started Checkout" now that we know the identity
+          window._learnq.push(['track', 'Started Checkout', {
+            '$event_id': 'checkout-' + Date.now(),
+            '$value': (cart.Price * cart.Quantity) + 149,
+            'ItemNames': [cart.ProductName],
+            'Categories': ['Sneakers'],
+            'Items': [cart],
+            'CheckoutURL': window.location.href,
+          }]);
+
+          document.getElementById('d-checkout').className = 'kl-dot done';
+          document.getElementById('s-checkout').innerHTML =
+            '<strong style="color:#22c55e">Started Checkout ✓</strong> — abandon now & watch for email';
+        } else {
+          // Pixel not loaded — show hint
+          document.getElementById('s-identify').textContent =
+            'Pixel not active — add your API key first';
+        }
+      }, 1500);
+    }
+
+    // ─── Payment option ──────────────────────────────────────────
+    function selectPayment(el) {
+      document.querySelectorAll('.payment-option').forEach(p => p.classList.remove('selected'));
+      el.classList.add('selected');
+      el.querySelector('input').checked = true;
+    }
+
+    // ─── Place Order ─────────────────────────────────────────────
+    function placeOrder() {
+      const email     = document.getElementById('email').value;
+      const firstName = document.getElementById('firstName').value;
+      const address   = document.getElementById('address').value;
+
+      if (!email || !firstName || !address) {
+        alert('Please fill in your email, name and address.');
+        return;
+      }
+
+      // Save order details for thank you page
+      const order = {
+        email, firstName,
+        lastName: document.getElementById('lastName').value,
+        address: document.getElementById('address').value,
+        city:    document.getElementById('city').value,
+        orderNum: 'NVK-' + Math.floor(10000 + Math.random() * 90000),
+        product: cart,
+        total: (cart.Price * (cart.Quantity || 1)) + 149,
+        date: new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'long', year:'numeric' }),
+      };
+      localStorage.setItem('nova_order', JSON.stringify(order));
+
+      // ── Fire Klaviyo "Placed Order" event ────────────────────
+      if (typeof window._learnq !== 'undefined') {
+        window._learnq.push(['track', 'Placed Order', {
+          '$event_id': order.orderNum,
+          '$value': order.total,
+          'OrderId': order.orderNum,
+          'Categories': ['Sneakers'],
+          'ItemNames': [cart.ProductName],
+          'Items': [cart],
+          'BillingAddress': { '$city': order.city },
+        }]);
+        document.getElementById('d-order').className = 'kl-dot done';
+        document.getElementById('s-order').innerHTML = '<strong style="color:#22c55e">Placed Order ✓</strong>';
+      }
+
+      // Redirect
+      setTimeout(() => { window.location.href = '4_thankyou.html'; }, 400);
+    }
+  </script>
+</body>
+</html>

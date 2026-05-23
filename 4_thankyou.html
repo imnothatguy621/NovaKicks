@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — NOVA KICKS</title>
+
+  <!-- ============================================================
+       🟣 KLAVIYO PIXEL — SAME KEY (tracks post-purchase behaviour)
+       ============================================================ -->
+  <script async type="text/javascript"
+    src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=YOUR_PUBLIC_API_KEY">
+  </script>
+  <!-- ============================================================ -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #060608; --surface: #0f0f14; --border: #1e1e2a;
+      --purple: #7c3aed; --purpleL: #a78bfa; --purpXL: #ddd6fe;
+      --gold: #f59e0b; --goldL: #fde68a;
+      --white: #f4f4f5; --muted: #71717a; --green: #22c55e;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    body { background: var(--bg); color: var(--white); font-family: var(--font-body); min-height: 100vh; overflow-x: hidden; }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; height: 64px;
+      background: rgba(6,6,8,.95); border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: 3px; }
+    .nav-logo span { color: var(--gold); }
+
+    /* ─── CONFETTI CANVAS ─── */
+    #confetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+    /* ─── HERO CONFIRM ─── */
+    .confirm-hero {
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+      position: relative;
+    }
+    .check-circle {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: rgba(34,197,94,.12); border: 2px solid var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; margin: 0 auto 1.5rem;
+      animation: pop .5s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes pop { 0%{transform:scale(0); opacity:0;} 100%{transform:scale(1); opacity:1;} }
+    .confirm-eyebrow {
+      font-size: .75rem; font-weight: 600; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--green); margin-bottom: .75rem;
+    }
+    .confirm-title {
+      font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem);
+      letter-spacing: 2px; line-height: 1; margin-bottom: .75rem;
+    }
+    .confirm-sub { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin: 0 auto 1rem; line-height: 1.7; }
+    .order-num {
+      display: inline-block;
+      background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.3);
+      color: var(--goldL); font-family: var(--font-display);
+      font-size: 1.2rem; letter-spacing: 2px;
+      padding: .5rem 1.5rem; border-radius: 4px;
+    }
+
+    /* ─── LAYOUT ─── */
+    .confirm-layout {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.1fr 1fr;
+      gap: 2rem; padding: 0 2.5rem 4rem;
+    }
+
+    /* ─── ORDER CARD ─── */
+    .order-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .card-header {
+      padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border);
+      font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 1px;
+    }
+    .card-body { padding: 1.5rem; }
+    .order-item { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.25rem; }
+    .item-img {
+      width: 72px; height: 72px; border-radius: 8px;
+      background: #111118; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; flex-shrink: 0;
+    }
+    .item-info { flex: 1; }
+    .item-title { font-weight: 600; margin-bottom: 3px; }
+    .item-meta { font-size: .82rem; color: var(--muted); }
+    .item-amount { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 1px; color: var(--goldL); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+    .line-row {
+      display: flex; justify-content: space-between;
+      font-size: .9rem; color: var(--muted); margin-bottom: .5rem;
+    }
+    .line-row.bold { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 1px; color: var(--white); }
+    .line-row .green { color: var(--green); }
+    .line-row.bold .amt { color: var(--goldL); }
+
+    /* ─── DELIVERY INFO ─── */
+    .delivery-info { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .delivery-row {
+      padding: 1rem 1.5rem; border-bottom: 1px solid var(--border);
+      display: flex; gap: .75rem; align-items: flex-start;
+    }
+    .delivery-row:last-child { border-bottom: none; }
+    .d-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .d-label { font-size: .7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+    .d-val { font-size: .9rem; font-weight: 500; }
+
+    /* ─── KLAVIYO FLOW EXPLAINER ─── */
+    .flow-section {
+      max-width: 900px; margin: 0 auto;
+      padding: 0 2.5rem 2rem;
+    }
+    .flow-title { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: 1px; margin-bottom: .5rem; }
+    .flow-sub { color: var(--muted); font-size: .9rem; margin-bottom: 1.5rem; }
+    .flow-steps {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1rem;
+    }
+    .flow-step {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.25rem;
+      transition: border-color .2s;
+    }
+    .flow-step.active { border-color: var(--gold); }
+    .flow-step.next { border-color: var(--purple); }
+    .fs-num {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--border); display: flex; align-items: center;
+      justify-content: center; font-size: .85rem; font-weight: 700;
+      margin-bottom: .75rem;
+    }
+    .flow-step.active .fs-num { background: var(--gold); color: #000; }
+    .flow-step.next .fs-num { background: var(--purple); color: #fff; }
+    .fs-title { font-size: .95rem; font-weight: 600; margin-bottom: .3rem; }
+    .fs-desc { font-size: .8rem; color: var(--muted); line-height: 1.55; }
+    .fs-tag {
+      display: inline-block; margin-top: .5rem;
+      font-size: .7rem; font-weight: 700; letter-spacing: 1px;
+      padding: 2px 9px; border-radius: 20px;
+    }
+    .flow-step.active .fs-tag { background: rgba(245,158,11,.12); color: var(--gold); }
+    .flow-step.next .fs-tag { background: rgba(124,58,237,.12); color: var(--purpleL); }
+
+    /* ─── FULL EVENT LOG ─── */
+    .event-log-section {
+      max-width: 900px; margin: 0 auto;
+      padding: 0 2.5rem 4rem;
+    }
+    .event-log-title { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 1px; margin-bottom: 1rem; }
+    .ev-row {
+      display: flex; align-items: center; gap: 1rem;
+      padding: .75rem 1rem; border-radius: 6px;
+      background: var(--surface); margin-bottom: .5rem;
+      font-size: .88rem;
+    }
+    .ev-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .ev-name { font-weight: 600; flex: 1; }
+    .ev-time { color: var(--muted); font-size: .8rem; }
+    .ev-status {
+      font-size: .72rem; font-weight: 700; letter-spacing: 1px;
+      padding: 2px 9px; border-radius: 20px;
+    }
+    .ev-status.fired { background: rgba(34,197,94,.12); color: var(--green); }
+    .ev-status.pending { background: rgba(245,158,11,.12); color: var(--gold); }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      max-width: 900px; margin: 0 auto;
+      padding: 0 2.5rem 5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn-outline {
+      padding: .85rem 1.75rem; border-radius: 4px;
+      border: 1.5px solid var(--border); background: transparent;
+      color: var(--white); font-family: var(--font-body);
+      font-size: .85rem; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; cursor: pointer; text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--purple); color: var(--purpleL); }
+    .btn-gold {
+      padding: .85rem 1.75rem; border-radius: 4px;
+      background: var(--gold); color: #000;
+      font-family: var(--font-body); font-size: .85rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none; border: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 20px rgba(245,158,11,.2);
+    }
+    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 0 32px rgba(245,158,11,.35); }
+
+    footer {
+      padding: 2rem 2.5rem; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: .85rem;
+    }
+    .f-logo { font-family: var(--font-display); font-size: 1.1rem; color: var(--white); letter-spacing: 3px; }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <!-- NAV -->
+  <nav>
+    <span style="width:80px"></span>
+    <div class="nav-logo">NOVA<span>·</span>KICKS</div>
+    <span style="font-size:.8rem;color:var(--green);">✓ Order Placed</span>
+  </nav>
+
+  <!-- HERO -->
+  <div class="confirm-hero">
+    <div class="check-circle">✓</div>
+    <p class="confirm-eyebrow">Order Confirmed</p>
+    <h1 class="confirm-title" id="heroTitle">THANK YOU,<br/><span id="heroName">CHAMP!</span></h1>
+    <p class="confirm-sub" id="heroSub">
+      Your NOVA X-1 Shadow is on its way. You'll receive a confirmation email shortly — sent automatically by Klaviyo.
+    </p>
+    <div class="order-num" id="orderNum">NVK-00000</div>
+  </div>
+
+  <!-- ORDER + DELIVERY -->
+  <div class="confirm-layout">
+
+    <!-- Order summary -->
+    <div class="order-card">
+      <div class="card-header">ORDER DETAILS</div>
+      <div class="card-body">
+        <div class="order-item">
+          <div class="item-img">👟</div>
+          <div class="item-info">
+            <div class="item-title" id="confProd">NOVA X-1 SHADOW</div>
+            <div class="item-meta" id="confVariant">Size 9 · Midnight Purple · Qty 1</div>
+          </div>
+          <div class="item-amount" id="confPrice">₹4,999</div>
+        </div>
+        <hr class="divider"/>
+        <div class="line-row"><span>Subtotal</span><span id="confSub">₹4,999</span></div>
+        <div class="line-row"><span>Shipping</span><span class="green">FREE</span></div>
+        <div class="line-row"><span>GST (3%)</span><span>₹149</span></div>
+        <div class="line-row bold"><span>Total Paid</span><span class="amt" id="confTotal">₹5,148</span></div>
+      </div>
+    </div>
+
+    <!-- Delivery info -->
+    <div class="delivery-info">
+      <div class="card-header">DELIVERY INFO</div>
+      <div class="delivery-row"><div class="d-icon">📧</div><div><div class="d-label">Confirmation sent to</div><div class="d-val" id="confEmail">—</div></div></div>
+      <div class="delivery-row"><div class="d-icon">📍</div><div><div class="d-label">Shipping to</div><div class="d-val" id="confAddr">—</div></div></div>
+      <div class="delivery-row"><div class="d-icon">🚚</div><div><div class="d-label">Estimated delivery</div><div class="d-val">2–4 business days</div></div></div>
+      <div class="delivery-row"><div class="d-icon">📅</div><div><div class="d-label">Order placed</div><div class="d-val" id="confDate">—</div></div></div>
+    </div>
+  </div>
+
+  <!-- KLAVIYO FLOW EXPLAINER -->
+  <div class="flow-section">
+    <h2 class="flow-title">⚡ WHAT KLAVIYO DOES NOW</h2>
+    <p class="flow-sub">You just triggered a real Klaviyo post-purchase flow. Here's what happens automatically:</p>
+    <div class="flow-steps">
+      <div class="flow-step active">
+        <div class="fs-num">1</div>
+        <div class="fs-title">Order Confirmation Email</div>
+        <div class="fs-desc">Sends immediately — your receipt and what to expect. No human typed it.</div>
+        <div class="fs-tag">Fired right now</div>
+      </div>
+      <div class="flow-step next">
+        <div class="fs-num">2</div>
+        <div class="fs-title">Day 7 — "Loving It?" Email</div>
+        <div class="fs-desc">Klaviyo checks in and asks for a review. Builds trust, generates social proof.</div>
+        <div class="fs-tag">Triggers in 7 days</div>
+      </div>
+      <div class="flow-step">
+        <div class="fs-num">3</div>
+        <div class="fs-title">Day 60 — Win-Back Email</div>
+        <div class="fs-desc">If you haven't bought again in 60 days, Klaviyo sends "We miss you + 15% off."</div>
+        <div class="fs-tag" style="background:rgba(113,113,122,.1);color:var(--muted)">Standby</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL EVENT LOG -->
+  <div class="event-log-section">
+    <h2 class="event-log-title">📋 FULL KLAVIYO EVENT LOG — THIS SESSION</h2>
+    <div id="fullLog"></div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <a href="1_home.html" class="btn-outline">← Shop More</a>
+    <a href="1_home.html" class="btn-gold">Start Over (Demo Reset)</a>
+  </div>
+
+  <footer>
+    <div class="f-logo">NOVA·KICKS</div>
+    <div>Workshop Demo · Growth Valley Community × TEC · Powered by Klaviyo ⚡</div>
+    <div>Week 3 — Operation Launchpad</div>
+  </footer>
+
+  <script>
+    // ─── Load order data ─────────────────────────────────────────
+    const orderRaw = localStorage.getItem('nova_order');
+    const cartRaw  = localStorage.getItem('nova_cart');
+    const order    = orderRaw ? JSON.parse(orderRaw) : {};
+    const cart     = cartRaw  ? JSON.parse(cartRaw)  : {};
+
+    // ─── Populate page ───────────────────────────────────────────
+    if (order.firstName) {
+      document.getElementById('heroName').textContent = order.firstName.toUpperCase() + '!';
+      document.getElementById('heroSub').innerHTML =
+        `Your NOVA X-1 Shadow is on its way, <strong>${order.firstName}</strong>. 
+        A confirmation email is heading to <strong>${order.email}</strong> — sent by Klaviyo, automatically.`;
+      document.getElementById('confEmail').textContent = order.email || '—';
+      document.getElementById('confAddr').textContent  = `${order.address || ''}, ${order.city || ''}`;
+      document.getElementById('confDate').textContent  = order.date || new Date().toLocaleDateString();
+    }
+    if (order.orderNum) document.getElementById('orderNum').textContent = order.orderNum;
+    if (cart.ProductName) {
+      document.getElementById('confProd').textContent    = cart.ProductName;
+      document.getElementById('confVariant').textContent = `Size ${cart.Size || '9'} · ${cart.Color || 'Midnight Purple'} · Qty ${cart.Quantity || 1}`;
+    }
+    if (order.total) {
+      document.getElementById('confTotal').textContent = `₹${order.total.toLocaleString('en-IN')}`;
+      document.getElementById('confSub').textContent   = `₹${((order.total || 5148) - 149).toLocaleString('en-IN')}`;
+    }
+
+    // ─── Event log ───────────────────────────────────────────────
+    const events = [
+      { icon:'👁️', name:'Viewed Product',  time:'Page load',    status:'fired'   },
+      { icon:'🛒', name:'Added to Cart',   time:'Product page', status:'fired'   },
+      { icon:'🪪', name:'Identify',        time:'Checkout',     status:'fired'   },
+      { icon:'💳', name:'Started Checkout',time:'Checkout',     status:'fired'   },
+      { icon:'📦', name:'Placed Order',    time:'Just now',     status:'fired'   },
+      { icon:'📧', name:'Order Confirmation Email (automated)', time:'Sending...', status:'pending' },
+    ];
+    const logEl = document.getElementById('fullLog');
+    events.forEach(ev => {
+      const row = document.createElement('div');
+      row.className = 'ev-row';
+      row.innerHTML = `
+        <div class="ev-icon">${ev.icon}</div>
+        <div class="ev-name">${ev.name}</div>
+        <div class="ev-time">${ev.time}</div>
+        <div class="ev-status ${ev.status}">${ev.status === 'fired' ? 'FIRED ✓' : 'PENDING ⏳'}</div>`;
+      logEl.appendChild(row);
+    });
+
+    // ─── Fire Klaviyo "Viewed Thank You" ────────────────────────
+    window.addEventListener('load', () => {
+      if (typeof window._learnq !== 'undefined' && order.email) {
+        window._learnq.push(['identify', { '$email': order.email }]);
+        window._learnq.push(['track', 'Viewed Thank You Page', {
+          'OrderId': order.orderNum,
+          '$value': order.total,
+        }]);
+      }
+    });
+
+    // ─── CONFETTI ────────────────────────────────────────────────
+    (function() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#f59e0b','#7c3aed','#22c55e','#f4f4f5','#a78bfa','#fde68a'];
+      const pieces = Array.from({length: 120}, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 8 + Math.random() * 8,
+        h: 4 + Math.random() * 4,
+        r: Math.random() * Math.PI * 2,
+        dr: (Math.random() - .5) * .1,
+        dx: (Math.random() - .5) * 2,
+        dy: 2 + Math.random() * 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        opacity: .9,
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.dx; p.y += p.dy; p.r += p.dr;
+          if (p.y > canvas.height) { p.y = -20; p.x = Math.random() * canvas.width; }
+          ctx.save();
+          ctx.translate(p.x, p.y); ctx.rotate(p.r);
+          ctx.fillStyle = p.color; ctx.globalAlpha = p.opacity;
+          ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 180) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>

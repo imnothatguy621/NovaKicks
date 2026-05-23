@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA X-1 SHADOW — NOVA KICKS</title>
+
+  <!-- ============================================================
+       🟣 KLAVIYO PIXEL — PASTE YOUR KEY HERE (same as page 1)
+       Replace YOUR_PUBLIC_API_KEY with your Klaviyo Public API Key
+       ============================================================ -->
+  <script async type="text/javascript"
+    src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=SS2L5h">
+  </script>
+  <!-- ============================================================ -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #060608; --surface: #0f0f14; --border: #1e1e2a;
+      --purple: #7c3aed; --purpleL: #a78bfa; --purpXL: #ddd6fe;
+      --gold: #f59e0b; --goldL: #fde68a;
+      --white: #f4f4f5; --muted: #71717a; --green: #22c55e;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: var(--font-body); overflow-x: hidden; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; height: 64px;
+      background: rgba(6,6,8,.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: 3px; }
+    .nav-logo span { color: var(--gold); }
+    .nav-back {
+      display: flex; align-items: center; gap: .5rem;
+      color: var(--muted); text-decoration: none; font-size: .85rem;
+      letter-spacing: 1px; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-back:hover { color: var(--white); }
+
+    /* ─── PRODUCT LAYOUT ─── */
+    .product-wrapper {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; padding: 4rem 2.5rem;
+      align-items: start;
+    }
+
+    /* ─── GALLERY ─── */
+    .gallery { position: sticky; top: 5rem; }
+    .main-img {
+      aspect-ratio: 1/1;
+      background: #0f0f18;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10rem;
+      position: relative; overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .main-img::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(124,58,237,.18), transparent 70%);
+    }
+    .img-badge {
+      position: absolute; top: 16px; right: 16px;
+      background: var(--gold); color: #000;
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px;
+      z-index: 1;
+    }
+    .thumb-row { display: flex; gap: .75rem; }
+    .thumb {
+      flex: 1; aspect-ratio: 1/1;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; cursor: pointer;
+      transition: border-color .2s;
+    }
+    .thumb.active, .thumb:hover { border-color: var(--purple); }
+
+    /* ─── PRODUCT INFO ─── */
+    .product-info { padding-top: .5rem; }
+    .prod-eyebrow {
+      font-size: .75rem; font-weight: 600; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: .75rem;
+    }
+    .prod-name {
+      font-family: var(--font-display); font-size: 3.5rem;
+      letter-spacing: 2px; line-height: 1; margin-bottom: .5rem;
+    }
+    .prod-sub { color: var(--muted); font-size: .95rem; margin-bottom: 1.5rem; }
+    .prod-price-row { display: flex; align-items: baseline; gap: 1rem; margin-bottom: .5rem; }
+    .prod-price { font-family: var(--font-display); font-size: 2.8rem; letter-spacing: 1px; color: var(--goldL); }
+    .prod-original { color: var(--muted); text-decoration: line-through; font-size: 1.1rem; }
+    .prod-save {
+      background: rgba(34,197,94,.15); color: var(--green);
+      font-size: .75rem; font-weight: 700; letter-spacing: 1px;
+      padding: 2px 10px; border-radius: 20px;
+    }
+    .prod-rating {
+      display: flex; align-items: center; gap: .5rem;
+      margin-bottom: 1.75rem;
+    }
+    .stars { color: var(--gold); letter-spacing: 2px; }
+    .rating-num { font-size: .85rem; color: var(--muted); }
+
+    /* ─── SIZE PICKER ─── */
+    .picker-label {
+      font-size: .75rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: .75rem;
+    }
+    .size-grid { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+    .size-btn {
+      width: 52px; height: 44px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 4px; color: var(--white); font-size: .9rem;
+      font-family: var(--font-body); cursor: pointer;
+      transition: all .2s;
+    }
+    .size-btn:hover { border-color: var(--purple); color: var(--purpleL); }
+    .size-btn.selected { background: var(--purple); border-color: var(--purple); color: #fff; font-weight: 600; }
+    .size-btn.sold { opacity: .3; cursor: not-allowed; text-decoration: line-through; }
+
+    /* ─── COLOUR PICKER ─── */
+    .color-row { display: flex; gap: .75rem; margin-bottom: 2rem; }
+    .color-swatch {
+      width: 32px; height: 32px; border-radius: 50%;
+      cursor: pointer; border: 2px solid transparent;
+      transition: border-color .2s, transform .2s;
+    }
+    .color-swatch:hover, .color-swatch.selected { border-color: var(--white); transform: scale(1.1); }
+
+    /* ─── ADD TO CART ─── */
+    .atc-row { display: flex; gap: 1rem; margin-bottom: 1.75rem; }
+    .qty-control {
+      display: flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 4px;
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 40px; height: 52px;
+      background: var(--surface); border: none; color: var(--white);
+      font-size: 1.2rem; cursor: pointer; transition: background .2s;
+    }
+    .qty-btn:hover { background: var(--border); }
+    .qty-val {
+      width: 44px; text-align: center;
+      background: transparent; border: none;
+      color: var(--white); font-family: var(--font-body);
+      font-size: 1rem; font-weight: 600;
+    }
+    .btn-atc {
+      flex: 1; height: 52px;
+      background: var(--gold); color: #000;
+      font-weight: 700; font-size: .9rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      border: none; border-radius: 4px; cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 24px rgba(245,158,11,.2);
+    }
+    .btn-atc:hover { transform: translateY(-1px); box-shadow: 0 0 36px rgba(245,158,11,.4); }
+    .btn-atc:active { transform: translateY(0); }
+    .btn-atc.loading { opacity: .7; cursor: not-allowed; }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      background: var(--surface); border: 1px solid var(--green);
+      border-radius: 8px; padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .9rem; font-weight: 500;
+      transform: translateY(120%); opacity: 0;
+      transition: transform .4s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+      max-width: 340px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-icon { font-size: 1.4rem; }
+    .toast-title { font-weight: 700; color: var(--green); margin-bottom: 2px; }
+    .toast-body { font-size: .8rem; color: var(--muted); }
+
+    /* ─── KLAVIYO EXPLAINER ─── */
+    .kl-explainer {
+      background: rgba(124,58,237,.07); border: 1px solid rgba(124,58,237,.25);
+      border-radius: 8px; padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .kl-explainer-title { font-size: .8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--purpleL); margin-bottom: .5rem; }
+    .kl-explainer p { font-size: .85rem; color: var(--muted); line-height: 1.65; }
+    .kl-explainer code { background: rgba(167,139,250,.15); color: var(--purpXL); padding: 1px 5px; border-radius: 3px; font-size: .8rem; }
+    .event-log {
+      font-size: .8rem; margin-top: .75rem;
+      color: var(--muted);
+    }
+    .event-log .event-item {
+      display: flex; align-items: center; gap: .5rem;
+      padding: 3px 0; border-bottom: 1px solid var(--border);
+    }
+    .event-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+    .event-dot.fired { background: var(--green); animation: pulse 1s ease-out; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.6); } 100% { box-shadow: 0 0 0 8px transparent; } }
+
+    /* ─── FEATURES ─── */
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 2rem 0; }
+    .feature {
+      display: flex; align-items: center; gap: .6rem;
+      font-size: .85rem; color: var(--muted);
+    }
+    .feature-icon { font-size: 1.1rem; }
+
+    /* ─── DESCRIPTION ─── */
+    .desc-section { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .desc-section h3 { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 1px; margin-bottom: .75rem; }
+    .desc-section p { color: var(--muted); font-size: .9rem; line-height: 1.75; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 2rem 2.5rem; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--muted); font-size: .85rem;
+    }
+    footer .logo { font-family: var(--font-display); font-size: 1.2rem; color: var(--white); letter-spacing: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="1_home.html" class="nav-back">← Back to Store</a>
+    <div class="nav-logo">NOVA<span>·</span>KICKS</div>
+    <span style="font-size:.8rem;color:var(--muted);">⚡ Klaviyo Active</span>
+  </nav>
+
+  <!-- PRODUCT -->
+  <div class="product-wrapper">
+
+    <!-- LEFT: GALLERY -->
+    <div class="gallery">
+      <div class="main-img">
+        <div class="img-badge">Only 312 left</div>
+        <span id="main-emoji">👟</span>
+      </div>
+      <div class="thumb-row">
+        <div class="thumb active" onclick="setImg('👟',this)">👟</div>
+        <div class="thumb" onclick="setImg('🥿',this)">🥿</div>
+        <div class="thumb" onclick="setImg('✨',this)">✨</div>
+        <div class="thumb" onclick="setImg('🔥',this)">🔥</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: INFO -->
+    <div class="product-info">
+      <p class="prod-eyebrow">Nova Kicks · Workshop Edition</p>
+      <h1 class="prod-name">NOVA X-1 SHADOW</h1>
+      <p class="prod-sub">Midnight Purple Edition · Lightweight Runner · Sizes 7–12</p>
+
+      <div class="prod-price-row">
+        <div class="prod-price">₹4,999</div>
+        <div class="prod-original">₹7,500</div>
+        <div class="prod-save">Save 33%</div>
+      </div>
+
+      <div class="prod-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-num">4.9 (1,247 reviews)</span>
+      </div>
+
+      <!-- Klaviyo Event Log -->
+      <div class="kl-explainer">
+        <div class="kl-explainer-title">⚡ Klaviyo Event Monitor</div>
+        <p>Watch events fire in real time as you interact with this page.</p>
+        <div class="event-log" id="eventLog">
+          <div class="event-item">
+            <div class="event-dot fired" id="dot-view"></div>
+            <span id="ev-view">Viewed Product — fired on page load</span>
+          </div>
+          <div class="event-item">
+            <div class="event-dot" id="dot-identify"></div>
+            <span id="ev-identify">Identify Customer — fires at checkout</span>
+          </div>
+          <div class="event-item">
+            <div class="event-dot" id="dot-cart"></div>
+            <span id="ev-cart">Added to Cart — fires when you click below</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIZE PICKER -->
+      <p class="picker-label">Select Size (UK)</p>
+      <div class="size-grid" id="sizeGrid">
+        <button class="size-btn sold" disabled>6</button>
+        <button class="size-btn" onclick="selectSize(this)">7</button>
+        <button class="size-btn" onclick="selectSize(this)">8</button>
+        <button class="size-btn selected" onclick="selectSize(this)">9</button>
+        <button class="size-btn" onclick="selectSize(this)">10</button>
+        <button class="size-btn" onclick="selectSize(this)">11</button>
+        <button class="size-btn sold" disabled>12</button>
+      </div>
+
+      <!-- COLOUR PICKER -->
+      <p class="picker-label">Colour</p>
+      <div class="color-row">
+        <div class="color-swatch selected" style="background:#5B21B6" title="Midnight Purple" onclick="selectColor(this)"></div>
+        <div class="color-swatch" style="background:#18181B" title="Stealth Black" onclick="selectColor(this)"></div>
+        <div class="color-swatch" style="background:#F59E0B" title="Gold Rush" onclick="selectColor(this)"></div>
+        <div class="color-swatch" style="background:#F4F4F5" title="Clean White" onclick="selectColor(this)"></div>
+      </div>
+
+      <!-- ADD TO CART -->
+      <div class="atc-row">
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <input class="qty-val" id="qty" type="text" value="1" readonly />
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <button class="btn-atc" id="atcBtn" onclick="addToCart()">
+          Add to Cart · ₹4,999
+        </button>
+      </div>
+
+      <!-- FEATURES -->
+      <div class="features">
+        <div class="feature"><span class="feature-icon">🚚</span> Free shipping India-wide</div>
+        <div class="feature"><span class="feature-icon">↩️</span> 30-day easy returns</div>
+        <div class="feature"><span class="feature-icon">🔒</span> Secure checkout</div>
+        <div class="feature"><span class="feature-icon">⚡</span> Ships in 24 hours</div>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="desc-section">
+        <h3>ABOUT THIS DROP</h3>
+        <p>
+          The NOVA X-1 Shadow is engineered for the streets and the stage.
+          A breathable mesh upper meets a responsive foam sole — wrapped in
+          our signature Midnight Purple colourway. Only 312 pairs worldwide.
+          Once they're gone, they're gone.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <div class="toast-icon">🛒</div>
+    <div>
+      <div class="toast-title">Added to Cart!</div>
+      <div class="toast-body" id="toast-body">Klaviyo "Added to Cart" event fired. Check your Klaviyo dashboard.</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="logo">NOVA·KICKS</div>
+    <div>Workshop Demo · Growth Valley × TEC</div>
+    <div>Powered by Klaviyo ⚡</div>
+  </footer>
+
+  <script>
+    // ─── State ───────────────────────────────────────────────────
+    let selectedSize = '9';
+    let selectedColor = 'Midnight Purple';
+    let qty = 1;
+
+    const PRODUCT = {
+      ProductName: 'NOVA X-1 Shadow',
+      ProductID: 'nova-x1-shadow-001',
+      SKU: 'NX1-MPL-001',
+      Categories: ['Sneakers', 'Limited Drop'],
+      ImageURL: '',
+      URL: window.location.href,
+      Brand: 'Nova Kicks',
+      Price: 4999,
+      CompareAtPrice: 7500,
+    };
+
+    // ─── Fire "Viewed Product" on load ──────────────────────────
+    window.addEventListener('load', () => {
+      if (typeof window._learnq !== 'undefined') {
+        window._learnq.push(['track', 'Viewed Product', PRODUCT]);
+        // already shown as fired in log
+      } else {
+        document.getElementById('ev-view').textContent = 'Viewed Product — pixel not yet active (add your API key)';
+        document.getElementById('dot-view').classList.remove('fired');
+      }
+    });
+
+    // ─── Size selector ───────────────────────────────────────────
+    function selectSize(btn) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedSize = btn.textContent;
+    }
+
+    // ─── Colour selector ─────────────────────────────────────────
+    function selectColor(el) {
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedColor = el.title;
+    }
+
+    // ─── Qty control ─────────────────────────────────────────────
+    function changeQty(delta) {
+      qty = Math.max(1, Math.min(5, qty + delta));
+      document.getElementById('qty').value = qty;
+    }
+
+    // ─── Thumbnail switcher ──────────────────────────────────────
+    function setImg(emoji, thumb) {
+      document.getElementById('main-emoji').textContent = emoji;
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+    }
+
+    // ─── ADD TO CART ─────────────────────────────────────────────
+    function addToCart() {
+      const btn = document.getElementById('atcBtn');
+      btn.classList.add('loading');
+      btn.textContent = 'Adding...';
+
+      const cartItem = {
+        ...PRODUCT,
+        Size: selectedSize,
+        Color: selectedColor,
+        Quantity: qty,
+        ItemPrice: PRODUCT.Price,
+        RowTotal: PRODUCT.Price * qty,
+        AddedAt: new Date().toISOString(),
+      };
+
+      // Store in localStorage for checkout page
+      localStorage.setItem('nova_cart', JSON.stringify(cartItem));
+
+      // ── Fire Klaviyo "Added to Cart" event ──────────────────
+      if (typeof window._learnq !== 'undefined') {
+        window._learnq.push(['track', 'Added to Cart', {
+          $value: cartItem.RowTotal,
+          AddedItemProductName: cartItem.ProductName,
+          AddedItemProductID: cartItem.ProductID,
+          AddedItemSKU: cartItem.SKU,
+          AddedItemImageURL: cartItem.ImageURL,
+          AddedItemURL: cartItem.URL,
+          AddedItemPrice: cartItem.Price,
+          AddedItemQuantity: cartItem.Quantity,
+          ItemNames: [cartItem.ProductName],
+          Categories: cartItem.Categories,
+          CheckoutURL: window.location.origin + '/3_checkout.html',
+          Items: [cartItem],
+        }]);
+
+        // Update event log
+        const dot = document.getElementById('dot-cart');
+        dot.classList.add('fired');
+        document.getElementById('ev-cart').innerHTML =
+          '<strong style="color:#22c55e">Added to Cart — FIRED ✓</strong> · Check Klaviyo dashboard';
+      }
+
+      // Simulate brief delay then redirect
+      setTimeout(() => {
+        btn.textContent = 'Added! ✓';
+        showToast();
+        setTimeout(() => { window.location.href = '3_checkout.html'; }, 1400);
+      }, 600);
+    }
+
+    function showToast() {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+  </script>
+</body>
+</html>

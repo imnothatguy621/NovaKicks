@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA KICKS — Limited Drops</title>
+
+  <!-- ============================================================
+       🟣 KLAVIYO PIXEL — STEP 1
+       Replace YOUR_PUBLIC_API_KEY with your real Klaviyo Public Key
+       Find it: Klaviyo → Settings → API Keys → Public API Key
+       ============================================================ -->
+  <script async type="text/javascript"
+    src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=SS2L5h">
+  </script>
+  <!-- ============================================================ -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #060608;
+      --surface:  #0f0f14;
+      --border:   #1e1e2a;
+      --purple:   #7c3aed;
+      --purpleL:  #a78bfa;
+      --gold:     #f59e0b;
+      --goldL:    #fde68a;
+      --white:    #f4f4f5;
+      --muted:    #71717a;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+      background: rgba(6,6,8,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      letter-spacing: 3px;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: .85rem;
+      letter-spacing: 1px; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-badge {
+      background: var(--purple);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 6rem 2.5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg-glow {
+      position: absolute; top: -20%; right: -10%;
+      width: 70vw; height: 70vw;
+      background: radial-gradient(circle, rgba(124,58,237,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-bg-glow2 {
+      position: absolute; bottom: -20%; left: -5%;
+      width: 50vw; height: 50vw;
+      background: radial-gradient(circle, rgba(245,158,11,.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 8rem);
+      line-height: .95;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 .outline {
+      -webkit-text-stroke: 1.5px var(--white);
+      color: transparent;
+    }
+    .hero-sub {
+      max-width: 540px;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: .9rem 2.2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 30px rgba(245,158,11,.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(245,158,11,.45);
+    }
+    .hero-stats {
+      display: flex; gap: 3rem;
+      margin-top: 4rem;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: .75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: .75rem 0;
+      background: var(--surface);
+    }
+    .marquee-track {
+      display: flex; gap: 3rem;
+      width: max-content;
+      animation: scroll 18s linear infinite;
+    }
+    .marquee-item {
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 4px;
+      color: var(--muted);
+    }
+    .marquee-item .dot { color: var(--gold); margin: 0 .5rem; }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── PRODUCT SECTION ─── */
+    .section { padding: 5rem 2.5rem; }
+    .section-label {
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 2px;
+      margin-bottom: 3rem;
+      line-height: 1;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform .3s, border-color .3s;
+      text-decoration: none; color: inherit;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--purple);
+    }
+    .product-card.featured { border-color: var(--gold); }
+    .card-img {
+      aspect-ratio: 1/1;
+      background: #111118;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+      position: relative; overflow: hidden;
+    }
+    .card-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(124,58,237,.12), transparent 70%);
+    }
+    .card-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--gold); color: #000;
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 3px;
+      z-index: 1;
+    }
+    .card-body { padding: 1.25rem; }
+    .card-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      margin-bottom: .25rem;
+    }
+    .card-sub { font-size: .85rem; color: var(--muted); margin-bottom: .75rem; }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-price {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      color: var(--goldL);
+    }
+    .card-cta {
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--purpleL);
+      border: 1px solid var(--purple);
+      padding: 6px 14px; border-radius: 3px;
+      transition: background .2s, color .2s;
+    }
+    .card-cta:hover { background: var(--purple); color: #fff; }
+
+    /* ─── KLAVIYO CALLOUT ─── */
+    .kl-callout {
+      background: linear-gradient(135deg, rgba(124,58,237,.08), rgba(245,158,11,.06));
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem 2.5rem;
+      display: flex; align-items: center; gap: 2rem;
+      margin: 0 2.5rem;
+    }
+    .kl-icon { font-size: 2.5rem; flex-shrink: 0; }
+    .kl-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem; letter-spacing: 1px;
+      margin-bottom: .3rem;
+    }
+    .kl-body { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+    .kl-body code {
+      background: rgba(124,58,237,.2);
+      color: var(--purpleL);
+      padding: 1px 6px; border-radius: 3px;
+      font-size: .85rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 2.5rem;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--muted); font-size: .85rem;
+    }
+    footer .logo { font-family: var(--font-display); font-size: 1.2rem; color: var(--white); letter-spacing: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">NOVA<span>·</span>KICKS</div>
+    <ul class="nav-links">
+      <li><a href="1_home.html">Home</a></li>
+      <li><a href="2_product.html">Products</a></li>
+    </ul>
+    <span class="nav-badge">Limited Drop</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-bg-glow2"></div>
+    <p class="hero-eyebrow">⚡ Workshop Edition · Klaviyo Live Demo Store</p>
+    <h1>
+      DROP<br/>
+      <span class="outline">YOUR</span><br/>
+      LIMITS
+    </h1>
+    <p class="hero-sub">
+      Limited-edition sneakers engineered for the bold. Every pair is tracked, every customer is remembered, every sale is automated. Welcome to the future of ecommerce.
+    </p>
+    <a href="2_product.html" class="btn-primary">
+      Shop the Drop →
+    </a>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">312</div>
+        <div class="stat-label">Pairs Left</div>
+      </div>
+      <div>
+        <div class="stat-num">48H</div>
+        <div class="stat-label">Until Sold Out</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Rating</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">FREE SHIPPING<span class="dot">✦</span></span>
+      <span class="marquee-item">KLAVIYO POWERED<span class="dot">✦</span></span>
+      <span class="marquee-item">LIMITED DROP<span class="dot">✦</span></span>
+      <span class="marquee-item">AUTOMATED EMAILS<span class="dot">✦</span></span>
+      <span class="marquee-item">REAL TIME TRACKING<span class="dot">✦</span></span>
+      <span class="marquee-item">FREE SHIPPING<span class="dot">✦</span></span>
+      <span class="marquee-item">KLAVIYO POWERED<span class="dot">✦</span></span>
+      <span class="marquee-item">LIMITED DROP<span class="dot">✦</span></span>
+      <span class="marquee-item">AUTOMATED EMAILS<span class="dot">✦</span></span>
+      <span class="marquee-item">REAL TIME TRACKING<span class="dot">✦</span></span>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section">
+    <p class="section-label">This Week's Drop</p>
+    <h2 class="section-title">FEATURED KICKS</h2>
+    <div class="product-grid">
+      <a href="2_product.html" class="product-card featured">
+        <div class="card-img">
+          <div class="card-badge">⚡ Hot Drop</div>
+          👟
+        </div>
+        <div class="card-body">
+          <div class="card-name">NOVA X-1 SHADOW</div>
+          <div class="card-sub">Midnight Purple Edition · Size 7–12</div>
+          <div class="card-footer">
+            <div class="card-price">₹4,999</div>
+            <div class="card-cta">View Drop</div>
+          </div>
+        </div>
+      </a>
+      <a href="2_product.html" class="product-card">
+        <div class="card-img">🥿</div>
+        <div class="card-body">
+          <div class="card-name">NOVA CLASSIC LOW</div>
+          <div class="card-sub">All-white Clean Edition · Limited Stock</div>
+          <div class="card-footer">
+            <div class="card-price">₹3,499</div>
+            <div class="card-cta">View Drop</div>
+          </div>
+        </div>
+      </a>
+      <a href="2_product.html" class="product-card">
+        <div class="card-img">👠</div>
+        <div class="card-body">
+          <div class="card-name">NOVA BLAZE HIGH</div>
+          <div class="card-sub">Flame Red Edition · Pre-order Open</div>
+          <div class="card-footer">
+            <div class="card-price">₹5,499</div>
+            <div class="card-cta">View Drop</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- KLAVIYO CALLOUT -->
+  <div class="kl-callout">
+    <div class="kl-icon">⚡</div>
+    <div>
+      <div class="kl-title">Klaviyo Pixel is Active on this Page</div>
+      <div class="kl-body">
+        When a visitor views this page, Klaviyo fires an <code>Active on Site</code> event.
+        When they add to cart, it fires <code>Added to Cart</code>. When they leave without buying,
+        the abandoned cart flow triggers automatically within 1 hour.
+        Replace <code>YOUR_PUBLIC_API_KEY</code> in the <code>&lt;head&gt;</code> to make it live.
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">NOVA·KICKS</div>
+    <div>Workshop Demo Store · Built for Growth Valley Community × TEC</div>
+    <div>Powered by Klaviyo ⚡</div>
+  </footer>
+
+  <script>
+    // ─── Klaviyo: Track page view when pixel is active ───
+    if (typeof window._learnq !== 'undefined') {
+      window._learnq.push(['track', 'Viewed Home Page', { page: 'Home' }]);
+    }
+  </script>
+</body>
+</html>
